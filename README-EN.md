@@ -10,7 +10,7 @@ A deliberately simple PHP web UI for AI companionship, inspired by R*plika AI, [
 
 
 
-> Currently in early stage of development and tested only at 30%. Expect a lot of AI generated text/code* and that some features _might_ not work as they originally supposed to. Find more updates and things in [our Telegram channel](https://t.me/+fgCDiyU802s1NWZi) or on [bilibili](https://space.bilibili.com/661091175/).
+> Currently in early stage of development and tested only at 30%. Expect a lot of AI generated text/code* and that some features _might_ not work as they originally supposed to. Find more updates and things in [XMPP](xmpp:chisai-discussion@conference.0nl1ne.at?join) or on [bilibili](https://space.bilibili.com/661091175/).
 
 
 ## Features

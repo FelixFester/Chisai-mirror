@@ -10,7 +10,7 @@
 
 
 
-> 目前处于早期开发阶段，仅测试了约 30%。请注意，其中包含大量 AI 生成的文本/代码*，部分功能可能无法按预期工作。更多更新和内容请见[我们的 Telegram 频道](https://t.me/+fgCDiyU802s1NWZi)或 [bilibili](https://space.bilibili.com/661091175/)。
+> 目前处于早期开发阶段，仅测试了约 30%。请注意，其中包含大量 AI 生成的文本/代码*，部分功能可能无法按预期工作。更多更新和内容请见[XMPP](xmpp:chisai-discussion@conference.0nl1ne.at?join)或 [bilibili](https://space.bilibili.com/661091175/)。
 
 
 ## 功能

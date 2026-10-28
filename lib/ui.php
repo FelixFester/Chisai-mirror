@@ -97,6 +97,7 @@ function page_header($title, $config = null, $sid = '', $show_nav = true) {
         "<html>\n",
         "<head>\n",
         '<meta http-equiv="Content-Type" content="text/html; charset=utf-8">', "\n",
+        '<link rel="manifest" href="/manifest.webmanifest">', "\n",
         // Makes pages adapt to phone screens instead of assuming a
         // desktop-width layout. Ignored by very old WAP browsers.
         '<meta name="viewport" content="width=device-width, initial-scale=1">', "\n",

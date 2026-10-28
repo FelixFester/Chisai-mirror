@@ -6,11 +6,11 @@
 
 
 
-![没错，就是这么简单。](chisaiscreenshot.jpg)
+![没错，就是这么简单。](chisaiscreenshot.png)
 
 
 
-> 目前处于早期开发阶段，仅测试了约 30%。请注意，其中包含大量 AI 生成的文本/代码*，部分功能可能无法按预期工作。更多更新和内容请见[XMPP](xmpp:chisai-discussion@conference.0nl1ne.at?join)或 [bilibili](https://space.bilibili.com/661091175/)。
+> 目前处于早期开发阶段，仅测试了约 30%。请注意，其中包含大量 AI 生成的文本/代码*，部分功能可能无法按预期工作。更多更新和内容请见 [XMPP/Jabber 聊天室](xmpp:chisai-discussion@conference.0nl1ne.at?join)或 [bilibili](https://space.bilibili.com/661091175/)。
 
 
 ## 功能
@@ -19,6 +19,7 @@
 - **会话** - 每个对话都可以通过特定的 URL 访问，例如 `localhost/index.php?sid=....`。你也可以找到任意一份以往的聊天记录文件，取其文件名中的 ID，加在 `?sid=...` 之后即可打开并继续聊天。不过，这对 AI 模型可能不会有太大效果。
 - **记忆 / RAG** - 从文本文件中获取上下文。可以在 `data/memories/` 中手动创建新的文本文件，也可以在界面中创建。同时也支持 Markdown 文件。
 - **轻量且私密** - 无 JavaScript，无 Cookie，无 Composer。现代化的 WAP 界面，应可在任何浏览器中运行。无追踪器，无变现。
+- **PNGTuber 头像支持** - 上传你自己的立绘，并将其与特定关键词绑定，让 AI 伙伴做出相应的反应。
 
 
 ## 安装
@@ -63,8 +64,14 @@
 
 目前，安装和简单测试仅在 Linux 上完成。请注意，即使你完全不使用 Linux，仍然可以安装 Chīsai，但某些部分在 Windows、Mac OS 或 Android 上的外观和行为可能有所不同。
 
+
+## 可能出现的问题
+- **上传头像/应用主题/启用或禁用头像等操作后，页面没有任何显示或反应：** 这种情况下，只需刷新页面，或打开任意其他页面（例如，如果你在**设置**页面，就切换到**聊天**页面）。
+
 ----
 
-*在 Claude Sonnet 5、GLM-5.3-Flash 和 ChatGPT 的大力帮助下创建 <3
-
-Translated by Claude Sonnet 5.5.
+## 致谢
+- Claude Sonnet 5（代码和界面的基础）。
+- GLM-5.3-Flash（大部分代码——主题、RAG/记忆系统、界面、PNGTuber 头像支持等）。
+- Claude Sonnet 5.5（主题、README 页面的翻译）。
+- ChatGPT、DeepSeek（协助）。

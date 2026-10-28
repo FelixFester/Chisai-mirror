@@ -6,9 +6,11 @@
  * dependencies -- just plain PHP file I/O so this runs on any shared
  * host that can execute PHP.
  *
- * Owns three kinds of data: data/config.php (settings), data/chats/
- * (one JSON file per conversation + one-shot error files) and
- * data/memories/ (the plain-text memory files, see lib/memory.php).
+ * Owns four kinds of data: data/config.php (settings), data/chats/
+ * (one JSON file per conversation + one-shot error files),
+ * data/memories/ (the plain-text memory files, see lib/memory.php)
+ * and data/avatars/ (the optional PNGTuber sprites, see
+ * lib/avatar.php).
  */
 
 define('DATA_DIR', __DIR__ . '/../data');
@@ -19,6 +21,10 @@ define('CHATS_DIR', DATA_DIR . '/chats');
 // are flat data files just like the chats, and every entry point
 // needs them (chat retrieval, the memories.php manager page).
 require_once __DIR__ . '/memory.php';
+
+// Avatar sprites (data/avatars/) same story: the chat page picks one,
+// settings.php manages them, avatar.php serves them.
+require_once __DIR__ . '/avatar.php';
 
 /**
  * Make sure the data directories exist. Called once at the top of
@@ -67,6 +73,9 @@ function config_defaults() {
         // Which themes/*.css file the UI uses. '' = browser default
         // (no stylesheet), the original skeleton look.
         'theme' => '',
+        // PNGTuber avatar on/off (lib/avatar.php). Default off so an
+        // upgraded config keeps its old look until the user opts in.
+        'avatar_enabled' => false,
     );
 }
 

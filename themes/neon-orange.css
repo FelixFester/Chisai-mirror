@@ -1,0 +1,154 @@
+/* Theme: Neon Orange WAP */
+/*
+ * Neon orange WAP theme with automatic dark mode.
+ *
+ * How it works:
+ *   - Plain literal colors are declared FIRST, so browsers too old for
+ *     CSS variables (and old WAP browsers that barely know CSS at all)
+ *     still get a readable light orange-tinted page.
+ *   - The same properties are then re-declared with var(...) overrides
+ *     for everything modern.
+ *   - @media (prefers-color-scheme: dark) flips the palette to a
+ *     black / neon-orange terminal look on systems that ask for dark
+ *     mode (phones and desktops with dark preference). Anything that
+ *     does not understand that media query simply keeps the light
+ *     look -- no JavaScript involved.
+ */
+
+/* ---- fallbacks for browsers without CSS variables ---- */
+
+body {
+    background: #fff8f0;
+    color: #402a0f;
+    margin: 8px;
+}
+
+a:link    { color: #b85200; }
+a:visited { color: #8a3d00; }
+
+.msg-companion { background: #fcefdc; border: 1px solid #e8c9a0; }
+.msg-user      { background: #ffffff; border: 1px solid #f0dfcc; }
+
+input[type="text"], textarea, select {
+    background: #ffffff;
+    color: #402a0f;
+    border: 1px solid #d9822b;
+}
+
+/* ---- modern layer: same look via variables ---- */
+
+:root {
+    --bg: #fff8f0;
+    --text: #402a0f;
+    --accent: #e66a00;
+    --link: #b85200;
+    --link-visited: #8a3d00;
+    --companion-bg: #fcefdc;
+    --companion-border: #e8c9a0;
+    --user-bg: #ffffff;
+    --user-border: #f0dfcc;
+    --field-bg: #ffffff;
+    --field-text: #402a0f;
+    --field-border: #d9822b;
+    color-scheme: light dark;
+}
+
+/* ---- automatic dark mode for modern systems ---- */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #000000;
+        --text: #ff9a1f;
+        --accent: #ff8c00;
+        --link: #ffa030;
+        --link-visited: #c26a10;
+        --companion-bg: #1a0e02;
+        --companion-border: #8f520f;
+        --user-bg: #140a04;
+        --user-border: #5c360c;
+        --field-bg: #070403;
+        --field-text: #ff9a1f;
+        --field-border: #8f520f;
+    }
+
+    h1 {
+        text-shadow: 0 0 6px rgba(255, 140, 0, 0.55);
+    }
+
+    a:link    { color: var(--link); }
+    a:visited { color: var(--link-visited); }
+}
+
+/* ---- shared layout, variable-driven ---- */
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    /* readable line length on big screens; harmless on small ones */
+    max-width: 40em;
+}
+
+h1 {
+    font-size: 1.4em;
+    margin: 0.2em 0 0.4em 0;
+    color: var(--accent);
+}
+
+p.nav {
+    font-size: 0.9em;
+    margin: 0.3em 0 0.5em 0;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--accent);
+    margin: 0.5em 0;
+}
+
+/* Chat turns get subtle boxes so who-said-what is obvious. */
+.msg {
+    margin: 0 0 0.85em 0;
+    padding: 0.4em 0.6em;
+    max-width: 100%;
+}
+
+.msg-companion {
+    background: var(--companion-bg);
+    border: 1px solid var(--companion-border);
+}
+
+.msg-user {
+    background: var(--user-bg);
+    border: 1px solid var(--user-border);
+}
+
+form p {
+    margin: 0.4em 0;
+}
+
+input[type="text"], textarea, select {
+    font: inherit;
+    max-width: 100%;
+    box-sizing: border-box;
+    background: var(--field-bg);
+    color: var(--field-text);
+    border: 1px solid var(--field-border);
+}
+
+input[type="submit"] {
+    font: inherit;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--field-border);
+    padding: 0.2em 0.9em;
+}
+
+/* ---- PNGTuber avatar column (chat page) ----
+ * The chat page's inline style does the layout work (right column on
+ * desktop/tablet, hidden under 700 px); this only dresses it to match
+ * the theme. The var(...) fallbacks keep old browsers readable. */
+.chatlayout td.avatarcol img {
+    background: var(--companion-bg, #fcefdc);
+    border: 1px solid var(--companion-border, #e8c9a0);
+    padding: 4px;
+}

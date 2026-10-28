@@ -16,6 +16,16 @@
  * same "memories" treatment regardless of which page started the
  * request.
  *
+ * The optional PNGTuber avatar (lib/avatar.php) hooks into the render
+ * side: when enabled, the conversation is laid out as a two-column
+ * table -- chat on the left, current-mood sprite on the right. The
+ * sprite is chosen server side from the LAST assistant reply (keyword
+ * match), which costs nothing because every chat turn IS a page load
+ * in this app. A small inline media query hides the avatar column on
+ * phone-width screens and pins it to the right on desktops/tablets --
+ * the only CSS the feature needs, so it works with every theme and
+ * even with "no theme".
+ *
  * Kept as plain functions on purpose: same no-framework style as the
  * rest of the app, so every page stays a plain HTML form round trip.
  */
@@ -54,6 +64,51 @@ function chat_system_prompt($config) {
         $prompt .= "\n" . $persona;
     }
     return $prompt;
+}
+
+/**
+ * Content of the most recent assistant reply, or '' when the
+ * companion has not spoken yet. This is the text the avatar mood
+ * match (avatar_pick) runs against: "the sprite changes if the LAST
+ * response from the companion contains e.g. *giggles*".
+ */
+function chat_last_assistant_text($history) {
+    for ($i = count($history) - 1; $i >= 0; $i--) {
+        if (($history[$i]['role'] ?? '') === 'assistant') {
+            return (string) ($history[$i]['content'] ?? '');
+        }
+    }
+    return '';
+}
+
+/**
+ * The inline stylesheet for the avatar layout. Kept deliberately tiny
+ * and emitted ONLY when an avatar is actually shown, so a plain chat
+ * page stays free of any inline CSS. Contents are wrapped in an HTML
+ * comment, the era-correct way to stop browsers without <style>
+ * support from printing the rules as text.
+ *
+ * Layout contract:
+ *   - desktop/tablet (viewport 700 px and wider): two columns, the
+ *     sprite in a fixed-width right-hand column, top-aligned;
+ *   - phones (narrower than 700 px): the avatar column is display:
+ *     none -- the chat simply takes the full width.
+ * Browsers that understand neither media queries nor tables with
+ * classes just show the image after the text; nothing breaks.
+ */
+function chat_avatar_style() {
+    return '<style type="text/css">' . "\n"
+        . "<!--\n"
+        . ".chatlayout { width: 100%; border: 0; }\n"
+        . ".chatlayout td.chatcol { vertical-align: top; }\n"
+        . ".chatlayout td.avatarcol { width: 200px; text-align: right;"
+        . " vertical-align: top; padding: 0 0 0 14px; }\n"
+        . ".chatlayout td.avatarcol img { max-width: 100%; height: auto; }\n"
+        . "@media (max-width: 700px) {\n"
+        . "  .chatlayout td.avatarcol { display: none; }\n"
+        . "}\n"
+        . "-->\n"
+        . "</style>\n";
 }
 
 /**
@@ -117,10 +172,30 @@ function chat_handle_post($config, $session_id) {
  * Render the chat body for a GET: the one-shot API error (if any),
  * the message history, and the send form. Plain HTML, no JavaScript.
  *
+ * When the PNGTuber avatar is enabled and at least one sprite exists,
+ * the whole body is wrapped in a two-column table with the current
+ * mood sprite in the right column (hidden on phone widths by the
+ * inline media query from chat_avatar_style()). With avatars off or
+ * sprite-less, the markup stays exactly as it was before the feature.
+ *
  * @param array  $config      Config (names used when rendering turns)
  * @param string $session_id  Chat session id
  */
 function chat_render($config, $session_id) {
+    $history = load_chat($session_id);
+
+    // Decide the avatar ONCE, from the last assistant reply: enabled
+    // in settings + at least one sprite uploaded. Everything else
+    // (which sprite) is avatar_pick's job.
+    $avatar = avatar_enabled($config)
+        ? avatar_pick($config, chat_last_assistant_text($history))
+        : null;
+
+    if (is_array($avatar)) {
+        echo chat_avatar_style();
+        ob_start();
+    }
+
     // Show (and clear) an API error from the previous POST, if any.
     $error = pop_error($session_id);
     if ($error !== '') {
@@ -132,26 +207,35 @@ function chat_render($config, $session_id) {
             . 'press Send again to try for a reply.</small></p>', "\n";
     }
 
-    $history = load_chat($session_id);
-
     if (empty($history)) {
         echo '<p>(No messages yet. Say hello to ',
             htmlspecialchars($config['companion_name'], ENT_QUOTES), '.)</p>', "\n";
         chat_render_form($session_id);
-        return;
+    } else {
+        foreach ($history as $turn) {
+            $is_user = ($turn['role'] ?? '') === 'user';
+            $who = $is_user ? $config['user_name'] : $config['companion_name'];
+            $class = $is_user ? 'msg msg-user' : 'msg msg-companion';
+            echo '<div class="', $class, '"><b>',
+                htmlspecialchars($who, ENT_QUOTES), ':</b> ',
+                nl2br(htmlspecialchars((string) ($turn['content'] ?? ''))),
+                "</div>\n";
+        }
+
+        chat_render_form($session_id);
     }
 
-    foreach ($history as $turn) {
-        $is_user = ($turn['role'] ?? '') === 'user';
-        $who = $is_user ? $config['user_name'] : $config['companion_name'];
-        $class = $is_user ? 'msg msg-user' : 'msg msg-companion';
-        echo '<div class="', $class, '"><b>',
-            htmlspecialchars($who, ENT_QUOTES), ':</b> ',
-            nl2br(htmlspecialchars((string) ($turn['content'] ?? ''))),
-            "</div>\n";
+    if (is_array($avatar)) {
+        $body = ob_get_clean();
+        echo '<table class="chatlayout"><tr>', "\n",
+            '<td class="chatcol">', "\n", $body, "</td>\n",
+            '<td class="avatarcol">',
+            '<img class="avatar-img" src="', avatar_url($avatar['file']),
+            '" alt="', htmlspecialchars($config['companion_name'], ENT_QUOTES),
+            ' avatar"', ($avatar['default'] ? '' : ' title="Mood sprite matched the last reply"'),
+            ' width="180">', "</td>\n",
+            "</tr></table>\n";
     }
-
-    chat_render_form($session_id);
 }
 
 /**

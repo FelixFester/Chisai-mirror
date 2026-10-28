@@ -6,11 +6,11 @@ A deliberately simple PHP web UI for AI companionship, inspired by R*plika AI, [
 
 
 
-![Yeah, that's how simple it is.](chisaiscreenshot.jpg)
+![Yeah, that's how simple it is.](chisaiscreenshot.png)
 
 
 
-> Currently in early stage of development and tested only at 30%. Expect a lot of AI generated text/code* and that some features _might_ not work as they originally supposed to. Find more updates and things in [XMPP](xmpp:chisai-discussion@conference.0nl1ne.at?join) or on [bilibili](https://space.bilibili.com/661091175/).
+> Currently in early stage of development and tested only at 30%. Expect a lot of AI generated text/code* and that some features _might_ not work as they originally supposed to. Find more updates and things in [XMPP/Jabber chat](xmpp:chisai-discussion@conference.0nl1ne.at?join) or on the [bilibili](https://space.bilibili.com/661091175/).
 
 
 ## Features
@@ -19,6 +19,7 @@ A deliberately simple PHP web UI for AI companionship, inspired by R*plika AI, [
 - **Sessions** - Each conversation can be accessible from certain URL like `localhost/index.php?sid=....`. You can also find any file of your previous chat history, use ID from it's file name and add it after `?sid=...` to open it and continue chatting. However, it might not give much effect to an AI model.
 - **Memories / RAG** - Gain context from text files. Create new text files manually in `data/memories/` or in UI. Additionally Markdown files also supported.
 - **Lightweight and Private** - No JavaScript, No Cookies, No Composer. Modernized WAP interface that should work in any browsers. No trackers. No monetization.
+- **PNGTuber avatar support** - Upload your own sprites and tie them to specific keywords to form reactions from AI companions.
 
 
 ## Installation
@@ -63,6 +64,14 @@ Search more on [Hugging Face](https://huggingface.co/models).
 
 Currently, installation and simple tests has been done only in Linux. Keep in mind that you still can install Chīsai even if you don't use Linux at all, but certain things probably would look and work differently on Windows, Mac OS or Android.
 
+
+## Possible issues
+- **Nothing appears or happens after uploading avatar/applying theme/disabling or enabling avatar, etc.:** In this case, just reload the page or open any different one (for example if you are on **Settings** page, go to the **Chat** page).
+
 ----
 
-*Created with big help of Claude Sonnet 5, GLM-5.3-Flash and ChatGPT <3
+## Credits
+- Claude Sonnet 5 (base of the code, UI).
+- GLM-5.3-Flash (majority of the code - themes, RAG/memory system, UI, PNGTuber avatar support and etc.).
+- Claude Sonnet 5.5 (themes, translation of README pages).
+- ChatGPT, DeepSeek (assistance).

@@ -18,6 +18,10 @@
  * and is never sent, so it is not listed and its name is reserved.
  */
 
+// Whole page buffered (see index.php): stray notices must not break
+// the POST redirects this page does.
+ob_start();
+
 require __DIR__ . '/lib/storage.php';
 require __DIR__ . '/lib/api.php';
 // (Needed for the LLAMACPP_DEFAULT_ENDPOINT constant used by

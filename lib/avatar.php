@@ -101,7 +101,15 @@ function avatar_save_manifest($list) {
         . "// Entry 0 is the default sprite (no keywords). Safe to read,\n"
         . "// safer to edit via settings.php.\n"
         . "return " . var_export($list, true) . ";\n";
-    return @file_put_contents(AVATARS_DIR . '/sprites.php', $php, LOCK_EX) !== false;
+    $ok = @file_put_contents(AVATARS_DIR . '/sprites.php', $php, LOCK_EX) !== false;
+    if ($ok) {
+        // sprites.php is a compiled (return-array) file -- the very
+        // next request may already render a sprite from it, so a
+        // stale opcache copy must not survive (see
+        // opcache_invalidate_file() in lib/storage.php).
+        opcache_invalidate_file(AVATARS_DIR . '/sprites.php');
+    }
+    return $ok;
 }
 
 /**

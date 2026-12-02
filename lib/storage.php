@@ -76,6 +76,13 @@ function config_defaults() {
         // PNGTuber avatar on/off (lib/avatar.php). Default off so an
         // upgraded config keeps its old look until the user opts in.
         'avatar_enabled' => false,
+        // Messages shown per chat page (user + companion counted
+        // together). Longer conversations get pager links ("1 | 2 | 3",
+        // "Show previous messages") above/under the history so a page
+        // stays short enough to keep the optional avatar in view.
+        // Hand-edit here like llamacpp_timeout; 0 = no paging (show
+        // the whole history at once, the old behaviour).
+        'chat_page_size' => 8,
     );
 }
 
@@ -97,6 +104,22 @@ function get_config() {
 }
 
 /**
+ * Drop a compiled data file (config.php, the avatar manifest) from
+ * the opcode cache, if there is one. Without this, a server running
+ * with opcache (PHP 8.5's bundled build has it on even under `php -S`)
+ * keeps executing the STALE compiled copy for up to
+ * opcache.revalidate_freq seconds after the file was rewritten --
+ * freshly saved settings or sprite uploads would then silently not
+ * apply to the very next request. Plain servers without opcache are
+ * unaffected: there is nothing to invalidate.
+ */
+function opcache_invalidate_file($path) {
+    if (function_exists('opcache_invalidate')) {
+        @opcache_invalidate((string) $path, true);
+    }
+}
+
+/**
  * Overwrite the config file with the given associative array.
  * Returns true on success. Called by setup.php (first run, full form)
  * and by settings.php (personal settings) -- settings.php passes the
@@ -114,6 +137,9 @@ function save_config($data) {
         . "return " . var_export($data, true) . ";\n";
     // LOCK_EX: two overlapping requests must not corrupt the file.
     $ok = @file_put_contents(CONFIG_FILE, $php, LOCK_EX);
+    if ($ok !== false) {
+        opcache_invalidate_file(CONFIG_FILE);
+    }
     return $ok !== false;
 }
 

@@ -10,7 +10,7 @@
 
 
 
-> 目前处于早期开发阶段，仅测试了约 30%。请注意，其中包含大量 AI 生成的文本/代码*，部分功能可能无法按预期工作。更多更新和内容请见 [XMPP/Jabber 聊天室](xmpp:chisai-discussion@conference.0nl1ne.at?join)或 [bilibili](https://space.bilibili.com/661091175/)。
+> 目前处于早期开发阶段，仅测试了约 30%。请注意，其中包含大量 AI 生成的文本/代码*，部分功能可能无法按预期工作。更多更新和内容请见 [XMPP/Jabber 聊天室](https://xmpp.link/#chisai-discussion@conference.0nl1ne.at%3Fjoin)或 [bilibili](https://space.bilibili.com/661091175/)。
 
 
 ## 功能

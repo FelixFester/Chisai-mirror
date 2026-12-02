@@ -18,6 +18,14 @@
  * (chat_local_sid()), there are no accounts and nothing to log into.
  */
 
+// Buffer the whole page before anything goes out: a stray PHP
+// notice/warning (a deprecation notice from a newer PHP, an exotic
+// build like Termux's, ...) would otherwise print BEFORE the POST
+// redirect headers and kill them with "headers already sent". With
+// buffering on, strays can't break the flow -- PHP flushes the page
+// normally at the end of the request.
+ob_start();
+
 require __DIR__ . '/lib/storage.php';
 require __DIR__ . '/lib/api.php';
 require __DIR__ . '/lib/chat.php';

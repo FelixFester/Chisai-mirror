@@ -19,6 +19,16 @@
 
 define('LLAMACPP_DEFAULT_ENDPOINT', 'http://127.0.0.1:8080/v1/chat/completions');
 
+// PHP 7.x - 8.3 only (see http_stream_fetch() below): the legacy stream
+// fetch carrying the predefined $http_response_header variable. This
+// file is NEVER loaded on PHP 8.4+, where
+// http_get_last_response_headers() replaces it -- and it must never be
+// compiled on PHP 8.5+, where merely compiling that variable's name
+// prints a deprecation notice on every request.
+if (!function_exists('http_get_last_response_headers')) {
+    require_once __DIR__ . '/stream_fetch_legacy.php';
+}
+
 /**
  * Ask the llama.cpp server for a chat reply. This is the only
  * function the rest of the app needs to call.
@@ -159,7 +169,13 @@ function http_post_json($url, $json, $headers = array(), $connect_timeout = 5, $
         $curl_errno = curl_errno($ch);
         $status     = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $elapsed    = round((float) curl_getinfo($ch, CURLINFO_TOTAL_TIME), 1);
-        curl_close($ch);
+        // Deliberately NO curl_close() here: it has had no effect at all
+        // since PHP 8.0 (handles are freed automatically at request end),
+        // and since PHP 8.5 merely CALLING it prints a deprecation
+        // notice -- which lands before the POST redirect headers and
+        // breaks them with "headers already sent" on builds that display
+        // deprecations (e.g. Termux's PHP). Not calling it is correct on
+        // every PHP version this app supports, PHP 7 included.
 
         // Two failure shapes to normalise:
         //   - PHP 8.x: curl_exec returns false on transport failure.
@@ -215,7 +231,7 @@ function http_post_json_streams($url, $json, $headers, $timeout) {
     )));
 
     $t0 = microtime(true);
-    $response = @file_get_contents($url, false, $ctx);
+    list($response, $hdrs) = http_stream_fetch($url, $ctx);
     if ($response === false) {
         $elapsed = microtime(true) - $t0;
         // The stream wrapper's warning is generic ("HTTP request
@@ -251,12 +267,36 @@ function http_post_json_streams($url, $json, $headers, $timeout) {
     // a full HTTP response arrived" -- even when the model had just
     // answered perfectly. (This is exactly what users without the
     // curl extension saw on every single message.)
-    if (isset($http_response_header[0])
-            && preg_match('#^HTTP/\S+\s+(\d{3})#', $http_response_header[0], $m)) {
+    if (is_array($hdrs) && isset($hdrs[0])
+            && preg_match('#^HTTP/\S+\s+(\d{3})#', $hdrs[0], $m)) {
         $status = (int) $m[1];
     }
     return array('ok' => true, 'body' => $response, 'status' => $status, 'error' => '',
         'errno' => 0, 'elapsed' => 0);
+}
+
+/**
+ * One HTTP request over PHP's own stream wrappers, returning BOTH the
+ * body and the response headers -- in a way that works on every PHP
+ * this app supports WITHOUT ever compiling the deprecated predefined
+ * $http_response_header variable on PHP 8.5.
+ *
+ * On PHP 8.4+ the headers of the last wrapper request come from
+ * http_get_last_response_headers(), so fetch and read happen right
+ * here. On PHP 7.x - 8.3 the wrapper instead injects the headers into
+ * the frame that made the request -- but ONLY when that frame's
+ * compiled code mentions the special variable name, which is why the
+ * fetch lives in lib/stream_fetch_legacy.php, loaded (and compiled)
+ * only on those older versions.
+ *
+ * @return array [string|false $body, array|null $headers]
+ */
+function http_stream_fetch($url, $ctx) {
+    if (function_exists('http_get_last_response_headers')) {
+        $body = @file_get_contents($url, false, $ctx);
+        return array($body, http_get_last_response_headers());
+    }
+    return stream_fetch_legacy($url, $ctx);
 }
 
 /**

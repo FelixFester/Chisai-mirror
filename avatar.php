@@ -24,6 +24,13 @@ require __DIR__ . '/lib/storage.php';
 require __DIR__ . '/lib/api.php';
 require __DIR__ . '/lib/ui.php';
 
+// Buffered like the other entry points, but with a harder rule: the
+// first bytes of the response must be IMAGE bytes. Anything that
+// slipped into the buffer on the way here (a stray notice from an
+// exotic PHP build) is dropped right before the sprite goes out, so
+// the Content-Length stays honest and the bytes are never corrupted.
+ob_start();
+
 $name = avatar_resolve((string) ($_GET['f'] ?? ''));
 if ($name === '') {
     http_response_code(404);
@@ -39,4 +46,5 @@ header('Content-Length: ' . (string) filesize($path));
 // NEW generated file name), so a short cache is safe and keeps the
 // chat page light on repeat loads.
 header('Cache-Control: private, max-age=300');
+ob_end_clean(); // drop any stray buffered output -- image bytes only follow
 readfile($path);

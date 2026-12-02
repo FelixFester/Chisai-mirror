@@ -25,6 +25,10 @@
  * themes show up just by dropping a file into the folder.
  */
 
+// Whole page buffered (see index.php): stray notices must not break
+// the many POST redirects this page does.
+ob_start();
+
 require __DIR__ . '/lib/storage.php';
 require __DIR__ . '/lib/api.php';
 require __DIR__ . '/lib/ui.php';

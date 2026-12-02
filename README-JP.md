@@ -10,7 +10,7 @@
 
 
 
-> 現在は開発の初期段階で、テストは約30%しか行っていません。AIが生成したテキスト/コード*が多く含まれていること、また一部の機能が本来の想定どおりに動作しない_可能性がある_ことをご了承ください。最新情報などは [XMPP/Jabberチャット](xmpp:chisai-discussion@conference.0nl1ne.at?join)または [bilibili](https://space.bilibili.com/661091175/) でご覧いただけます。
+> 現在は開発の初期段階で、テストは約30%しか行っていません。AIが生成したテキスト/コード*が多く含まれていること、また一部の機能が本来の想定どおりに動作しない_可能性がある_ことをご了承ください。最新情報などは [XMPP/Jabberチャット](https://xmpp.link/#chisai-discussion@conference.0nl1ne.at%3Fjoin)または [bilibili](https://space.bilibili.com/661091175/) でご覧いただけます。
 
 
 ## 機能

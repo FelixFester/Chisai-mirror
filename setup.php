@@ -15,6 +15,10 @@
  * without going through the chat screen.
  */
 
+// Whole page buffered (see index.php): stray notices must not break
+// the redirect to index.php after the wizard saves.
+ob_start();
+
 require __DIR__ . '/lib/storage.php';
 require __DIR__ . '/lib/api.php';
 require __DIR__ . '/lib/chat.php';

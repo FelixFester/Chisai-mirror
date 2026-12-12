@@ -33,13 +33,17 @@
 docs フォルダに、詳しい情報や追加の手順があります。
 
 
-## Androidでは？
+## Androidへのインストール
 
-✅ [Termux](https://f-droid.org/packages/com.termux) で Chīsai を使えます（テスト済み）。
+1. llama.cpp のビルド済みバイナリ「Android arm64 (CPU)」を[こちら](https://github.com/ggml-org/llama.cpp/releases)からダウンロードします。「Android arm64 (Snapdragon: CPU, Adreno GPU, Hexagon NPU)」のバイナリはまったくテストしていませんが、[このセットアップガイド](https://github.com/ggml-org/llama.cpp/blob/master/docs/backend/snapdragon/README.md)に従えば、うまく動くかもしれません。
+2. X-Plore File Manager、Cx File Explorer、Total Commander などの任意のファイルマネージャーで、.tar.gz を好きな場所に展開します。「llama-b13171-bin-android-arm64」フォルダの中に、「llama-b13171」のようなフォルダがあるはずです。
+3. 便宜上、「llama-b13171」フォルダ内のすべてのファイルを「llama-b13171-bin-android-arm64」に移動します。空になった「llama-b13171」フォルダを削除し、「llama-b13171-bin-android-arm64」を「llama-app」など、もっと短い名前に変更します。その後、Android標準のファイルマネージャーでこのフォルダ全体をTermuxのセクションにコピーします（Termuxをインストールすると、Android標準のファイルマネージャーのメニューに表示されるはずです）。何らかの理由でAndroidのファイルマネージャーに通常どおりアクセスできない場合は、[このアプリ](https://f-droid.org/packages/com.documentsui.shortcut)を使ってください。
+4. [メインのインストール手順](#インストール)の最初のステップに従って Chīsai を入手します。その後、`cd Chisai` を実行してフォルダに移動します。
+5. Chisai フォルダ内で `php -S 127.0.0.1:8666` を実行します。いったんTermuxを閉じ、Termuxアプリ自体のショートカット「New Session」から新しいセッションを開始します（アプリアイコンを長押しするとショートカットが表示されます。多くのAndroidランチャーで使えるはずです）。
+6. 新しいセッションで `cd llama-app` を実行し、そのフォルダ内で `llama-server -m /name-of-your-model.gguf --port 8080` を実行します。その前に、GGUF形式のAIモデルをダウンロードし、「model.gguf」のような短い名前を付けておくと便利です。そうすれば、Termuxで毎回長い名前を入力する手間がなくなります。
 
-✅ PCからテザリングしたWiFi経由でLAN内から Chīsai を使えます。そのWiFiネットワークに接続し、任意のブラウザで `使用したIPアドレス:8666/setup.php` を開くと開始できます（テスト済み）。
 
-🤥 Termux での llama.cpp の使用はまだテストしていません。PCのIPアドレスで llama.cpp を動かせば、LANでは問題なく動作するはずです。つまり、Chīsai をポート `8666`、llama.cpp をポート `8080` で動かします（これもまだテストしていません）。
+あるいは、Androidでもそれ以外でも、モバイル端末からLAN経由で使うこともできます。PCでWiFiホットスポットを開き、スマートフォンをそのホットスポットに接続します。PCのIPアドレスで Chīsai を起動し、モバイルブラウザで `PCのIPアドレス:8666/setup.php` を開くと開始できます。具体的な方法は、お使いのOSを伝えて身近なAIに聞いてみてください。
 
 
 ## llama.cpp なしでテストする
@@ -69,9 +73,10 @@ RAMの数値は Q4_K_M 量子化（ローカル利用における標準的な最
 
 - `curl` 拡張**または** `allow_url_fopen` が有効な PHP。
 - 接続可能な llama.cpp の `llama-server`（同じマシンまたはLAN内）。
-- 最低2GBのRAM。コンパニオンにふさわしい、より高度で賢いモデルを使うには**8GB以上を推奨**します。
+- PC：最低2GBのRAM。コンパニオンにふさわしい、より高度で賢いモデルを使うには**8GB以上を推奨**します。
+- Android：最低4GBのRAM（LFM2.5-230Mでテスト済み）。**推奨：8GBのRAM、できればそれ以上**。
 
-**現在のところ、インストールと簡単なテストは Linux でのみ行っています。** Linux 以外でも Chīsai をインストールすること自体は可能ですが、Windows、Mac OS、Android では見た目や動作が一部異なる可能性があります。
+**現在のところ、インストールと簡単なテストは Linux と Android でのみ行っています。** Linux 以外でも Chīsai をインストールすること自体は可能ですが、お使いのOSによっては、見た目や動作が一部異なる可能性があります。
 
 
 ## クレジット

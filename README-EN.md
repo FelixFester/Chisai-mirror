@@ -2,7 +2,7 @@
 [简体中文](README.md) | English | [日本語](README-JP.md)
 
 
-A deliberately simple PHP web UI for AI companionship inspired by R*plika AI, [HCMS](https://gitcode.com/felixfester/HCMS), [Odysseus](https://github.com/odysseus-dev/odysseus), and [ch.at](https://github.com/Deep-ai-inc/ch.at).
+A deliberately simple PHP web UI for AI companionship inspired by R*plika AI, [HCMS](https://gitcode.com/felixfester/HCMS), [Odysseus](https://github.com/odysseus-dev/odysseus) and [ch.at](https://github.com/Deep-ai-inc/ch.at).
 
 
 ![Yeah, that's how simple it is.](chisaiscreenshot.png)
@@ -33,13 +33,17 @@ A deliberately simple PHP web UI for AI companionship inspired by R*plika AI, [H
 Check out docs folder to find more info and more additional instructions.
 
 
-## What about Android?
+## Installation for Android
 
-✅ You can use Chīsai in [Termux](https://f-droid.org/packages/com.termux) (tested).
+1. Download pre-built binaries "Android arm64 (CPU)" of llama.cpp [here](https://github.com/ggml-org/llama.cpp/releases). Binaries "Android arm64 (Snapdragon: CPU, Adreno GPU, Hexagon NPU)" is absolutely not tested, but you may try to follow [this setup guide](https://github.com/ggml-org/llama.cpp/blob/master/docs/backend/snapdragon/README.md) and maybe it will work well.
+2. Unpack .tar.gz folder anywhere with any file manager like X-Plore File Manager, Cx File Explorer or Total Commander. You should have folders like "llama-b13171" inside folder "llama-b13171-bin-android-arm64".
+3. For convenience, move all files from folder "llama-b13171" to "llama-b13171-bin-android-arm64". Delete empty folder "llama-b13171" and rename folder "llama-b13171-bin-android-arm64" to any shorter name, for example "llama-app". Then use default Android's own file manager to copy this entire folder to Termux section (that should be in the menu of Android's own file manager after installation). If for some reason you cannot access normally Android's file manager, use [this app](https://f-droid.org/packages/com.documentsui.shortcut).
+4. Get Chīsai by following first step [from main installation](#installation). Then run command `cd Chisai` to get into folder.
+5. Run command `php -S 127.0.0.1:8666` inside folder Chisai. Close Termux for a bit, start new session by using shortcut from Termux app itself called "New Session" (hold app icon to see shortcuts, it should work in a lot of Android launchers).
+6. In the new session run command `cd llama-app`, then inside that folder `llama-server -m /name-of-your-model.gguf --port 8080`. Before doing this, download any AI model in GGUF format and give it a short name for convenience like "model.gguf", so you won't have issues with typing it in Termux all the time.
 
-✅ You can use Chīsai from LAN over WiFi tethered from your desktop, connect to this WiFi network and then open `IP_address_that_you_used:8666/setup.php` in any browser to start (tested).
 
-🤥 Usage of llama.cpp in Termux has not been tested yet. LAN should work fine, if you would run llama.cpp on IP address of your desktop. I.e. Chīsai on port `8666` and llama.cpp on `8080` (this has not been tested yet either).
+Alternatively you can just run LAN for any Android or non-android mobile devices. Open WiFi hotspot from your PC, then connect from your phone to that WiFi hotspot, run Chīsai on IP address of your PC and use any mobile browser to open `IP_address_of_your_PC:8666/setup.php` to begin. Ask any nearby AI how to do this in OS that you use.
 
 
 ## Testing without llama.cpp
@@ -69,9 +73,10 @@ Search more models on [Hugging Face](https://huggingface.co/models).
 
 - PHP with **either** the `curl` extension **or** `allow_url_fopen` enabled.
 - A llama.cpp `llama-server` you can reach (same machine or LAN).
-- 2GB RAM minimum. **Recommended: 8GB RAM and higher** for more advanced and smart models suitable for companionship.
+- PC: 2GB RAM minimum. **Recommended: 8GB RAM and higher** for more advanced and smart models suitable for companionship. 
+- Android: 4GB RAM minimum (tested with LFM2.5-230M). **Recommended: 8GB RAM and _preferably_ higher**.
 
-**Currently, installation and simple tests has been done only in Linux.** Keep in mind that you still can install Chīsai even if you don't use Linux at all, but certain things probably would look and work differently on Windows, Mac OS or Android.
+**Currently, installation and simple tests has been done only in Linux and Android.** Keep in mind that you still can install Chīsai even if you don't use Linux at all, but certain things probably would look and work differently for you, depending on which OS you use.
 
 
 ## Credits

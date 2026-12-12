@@ -33,13 +33,17 @@
 请查看 docs 文件夹以获取更多信息和补充说明。
 
 
-## Android 呢？
+## Android 安装
 
-✅ 你可以在 [Termux](https://f-droid.org/packages/com.termux) 中使用 Chīsai（已测试）。
+1. 在[这里](https://github.com/ggml-org/llama.cpp/releases)下载 llama.cpp 的预编译二进制文件“Android arm64 (CPU)”。“Android arm64 (Snapdragon: CPU, Adreno GPU, Hexagon NPU)”版本完全没有测试过，但你可以尝试按照[这份设置指南](https://github.com/ggml-org/llama.cpp/blob/master/docs/backend/snapdragon/README.md)操作，也许能正常工作。
+2. 使用任意文件管理器（如 X-Plore File Manager、Cx 文件管理器或 Total Commander）将 .tar.gz 压缩包解压到任意位置。你应该会在文件夹“llama-b13171-bin-android-arm64”中看到类似“llama-b13171”的文件夹。
+3. 为方便起见，把文件夹“llama-b13171”中的所有文件移动到“llama-b13171-bin-android-arm64”中。删除空的“llama-b13171”文件夹，并把“llama-b13171-bin-android-arm64”重命名为更短的名字，例如“llama-app”。然后使用 Android 自带的文件管理器，将整个文件夹复制到 Termux 区域（安装 Termux 后，它应该会出现在 Android 自带文件管理器的菜单中）。如果由于某些原因无法正常访问 Android 的文件管理器，请使用[这个应用](https://f-droid.org/packages/com.documentsui.shortcut)。
+4. 按照[主要安装步骤](#安装)中的第一步获取 Chīsai。然后运行命令 `cd Chisai` 进入该文件夹。
+5. 在 Chisai 文件夹内运行命令 `php -S 127.0.0.1:8666`。暂时关闭 Termux，然后使用 Termux 应用自带的“New Session”快捷方式开启一个新会话（长按应用图标即可看到快捷方式，在许多 Android 启动器中都可以使用）。
+6. 在新会话中运行命令 `cd llama-app`，然后在该文件夹内运行 `llama-server -m /name-of-your-model.gguf --port 8080`。在此之前，请先下载任意 GGUF 格式的 AI 模型，并为它起一个方便的短名称，比如“model.gguf”，这样就不用总是在 Termux 里输入很长的名字了。
 
-✅ 你可以通过电脑共享的 WiFi 热点，在局域网内使用 Chīsai：连接到该 WiFi 网络后，在任意浏览器中打开 `你所使用的IP地址:8666/setup.php` 即可开始（已测试）。
 
-🤥 尚未测试在 Termux 中使用 llama.cpp。如果在你电脑的 IP 地址上运行 llama.cpp，局域网方式应该可以正常工作。即 Chīsai 使用端口 `8666`，llama.cpp 使用端口 `8080`（这一点同样尚未测试）。
+或者，你也可以直接通过局域网让任何 Android 或非 Android 的移动设备使用。在电脑上开启 WiFi 热点，然后用手机连接该热点，在电脑的 IP 地址上运行 Chīsai，并在任意手机浏览器中打开 `你电脑的IP地址:8666/setup.php` 即可开始。具体操作方法可以向身边任何一个 AI 询问，告诉它你使用的操作系统即可。
 
 
 ## 不使用 llama.cpp 进行测试
@@ -69,9 +73,10 @@
 
 - 启用了 `curl` 扩展**或** `allow_url_fopen` 的 PHP。
 - 可访问的 llama.cpp `llama-server`（同一台机器或局域网内均可）。
-- 最低 2GB 内存。**建议 8GB 及以上**，以运行更先进、更智能、适合陪伴场景的模型。
+- 电脑：最低 2GB 内存。**建议 8GB 及以上**，以运行更先进、更智能、适合陪伴场景的模型。
+- Android：最低 4GB 内存（已使用 LFM2.5-230M 测试）。**建议 8GB 内存，最好更高**。
 
-**目前，安装和简单测试仅在 Linux 上完成。** 请注意，即使你完全不使用 Linux，仍然可以安装 Chīsai，但某些部分在 Windows、Mac OS 或 Android 上的外观和行为可能有所不同。
+**目前，安装和简单测试仅在 Linux 和 Android 上完成。** 请注意，即使你完全不使用 Linux，仍然可以安装 Chīsai，但根据你所使用的操作系统，某些部分的外观和行为可能有所不同。
 
 
 ## 致谢

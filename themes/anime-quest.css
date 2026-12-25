@@ -1,0 +1,161 @@
+/* Theme: Anime Quest 1997 (GeoCities) */
+/*
+ * Rebuilt from an archived 1999 GeoCities fansub club page
+ * (Anime Quest / Ventura Anime Club, last updated June 1997).
+ * http://web.archive.org/web/19990210093035/http://www.geocities.com/Tokyo/Temple/3792/
+ *
+ *
+ * Old-browser strategy: literal colors first, var() overrides after.
+ * Permanent 1999 starfield look — no prefers-color-scheme block.
+ *
+ * Kindly made by DeepSeek for Chīsai. Welcome to 1997!
+ *
+ * https://atomgit.com/felixfester/Chisai
+ * https://github.com/FelixFester/Chisai-mirror
+ *
+ */
+
+/* ---- fallbacks for browsers without CSS variables ---- */
+
+body {
+    background: #000;
+    color: #ffffff;
+    margin: 8px;
+    font-family: "Times New Roman", Times, serif;
+}
+
+a:link    { color: #ff0000; }
+a:visited { color: #0000ff; }
+
+.msg-companion { background: #000000; border: 1px solid #ffffff; }
+.msg-user      { background: #000000; border: 1px dotted #ffffff; }
+
+input[type="text"], textarea, select {
+    background: #000000;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+}
+
+/* ---- modern layer ---- */
+
+:root {
+    --bg: #000000;
+    --text: #ffffff;
+    --accent: #ff0000;
+    --link: #ff0000;
+    --link-visited: #0000ff;
+    --companion-bg: rgba(0, 0, 0, 0.72);
+    --companion-border: #ffffff;
+    --user-bg: rgba(0, 0, 0, 0.52);
+    --user-border: #ffffff;
+    --field-bg: #000000;
+    --field-text: #ffffff;
+    --field-border: #ffffff;
+    color-scheme: dark;
+}
+
+body {
+    background-color: var(--bg);
+    background-image: url(anime-quest/infspace.jpg);
+    background-repeat: repeat;
+    background-attachment: fixed;
+    color: var(--text);
+    max-width: 40em;
+    font-family: "Times New Roman", Times, serif;
+}
+
+h1 {
+    font-size: 1.6em;
+    margin: 0.2em 0 0.4em 0;
+    color: #ffffff;
+    text-align: center;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0 #ff0000;
+}
+
+p.nav {
+    font-size: 0.9em;
+    margin: 0.3em 0 0.5em 0;
+    text-align: center;
+}
+
+a:link    { color: var(--link); }
+a:visited { color: var(--link-visited); }
+
+hr {
+    border: 0;
+    height: 4px;
+    margin: 0.5em 0;
+    background: url(anime-quest/line.gif) center / contain no-repeat;
+}
+
+/* Chat turns: translucent black boxes over the starfield */
+.msg {
+    margin: 0 0 0.85em 0;
+    padding: 0.4em 0.6em;
+    max-width: 100%;
+}
+
+.msg-companion {
+    background: var(--companion-bg);
+    border: 1px solid var(--companion-border);
+}
+
+.msg-user {
+    background: var(--user-bg);
+    border: 1px dotted var(--user-border);
+}
+
+form p { margin: 0.4em 0; }
+
+input[type="text"], textarea, select {
+    font: inherit;
+    max-width: 100%;
+    box-sizing: border-box;
+    background: var(--field-bg);
+    color: var(--field-text);
+    border: 1px solid var(--field-border);
+}
+
+input[type="submit"] {
+    font: inherit;
+    background: #000000;
+    color: #ffffff;
+    border: 2px outset #ffffff;
+    padding: 0.2em 0.9em;
+}
+
+/* ---- PNGTuber avatar column: GeoCities ridge frame ---- */
+
+.chatlayout td.avatarcol img {
+    background: var(--companion-bg, rgba(0, 0, 0, 0.72));
+    border: 4px ridge #ffffff;
+    padding: 4px;
+}
+
+.chatlayout td.avatarcol {
+    text-align: center;
+}
+
+/* ---- Footer: under-construction stripe + white outline text ---- */
+
+body::after {
+    content: "This Page Is Under Construction!";
+    display: block;
+    margin-top: 1.2em;
+    padding: 8px 0;
+    text-align: center;
+    font-size: 0.9em;
+    font-weight: bold;
+    color: #000000;
+    background: #ffff00 url(anime-quest/construct_line_1.gif) repeat-x;
+    background-size: auto 11px;
+    border-top: 2px solid #ffffff;
+    border-bottom: 2px solid #ffffff;
+    /* White outline so the text survives the black stripes */
+    text-shadow:
+        -1px 0 #ffffff,  1px 0 #ffffff,
+         0 -1px #ffffff, 0 1px #ffffff,
+        -1px -1px #ffffff, 1px -1px #ffffff,
+        -1px 1px #ffffff,  1px 1px #ffffff;
+}

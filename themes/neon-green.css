@@ -142,3 +142,13 @@ input[type="submit"] {
     border: 1px solid var(--field-border);
     padding: 0.2em 0.9em;
 }
+
+/* ---- PNGTuber avatar column (chat page) ----
+ * The chat page's inline style does the layout work (right column on
+ * desktop/tablet, hidden under 700 px); this only dresses it to match
+ * the theme. The var(...) fallbacks keep old browsers readable. */
+.chatlayout td.avatarcol img {
+    background: var(--companion-bg, #eafbe6);
+    border: 1px solid var(--companion-border, #b5e3bd);
+    padding: 4px;
+}

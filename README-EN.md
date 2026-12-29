@@ -10,6 +10,8 @@ A deliberately simple PHP web UI for AI companionship inspired by R*plika AI, [H
 
 > Currently in early stage of development and tested only at 50%. Expect a lot of AI generated text/code* and that some features _might_ not work as they originally supposed to. Find more updates and things in [XMPP/Jabber chat](https://xmpp.link/#chisai-discussion@conference.0nl1ne.at%3Fjoin) or on the [bilibili](https://space.bilibili.com/661091175/). Sometimes among bilibili posts you may find QR codes of the WeChat group.
 
+Read also [DISCLAIMER.md](DISCLAIMER.md) (currently available only in English).
+
 
 ## Features
 
@@ -24,7 +26,7 @@ A deliberately simple PHP web UI for AI companionship inspired by R*plika AI, [H
 
 1. Download source code with commands `git clone https://gitcode.com/felixfester/Chisai.git` or `git clone https://github.com/FelixFester/Chisai-mirror.git`. You might need to install `git` from repository of your distro (if you don't have it already) or go to [official website](https://git-scm.com/) for more instructions on how to get it. Or just download entire source code as .zip archive and unpack it manually wherever you want.
 2. Install llama.cpp with command `curl -LsSf https://llama.app/install.sh | sh` from the terminal, as originally described [on this website](https://llama.app/). Alternatively, you can also find more options how to get it [there](https://github.com/ggml-org/llama.cpp#quick-start).
-3. Install PHP from [official website](https://www.php.net/downloads.php). On Linux you can also just get php from repository of your distro.
+3. Install PHP from [official website](https://www.php.net/downloads.php). On Linux you can also just get php from repository of your distro (in some cases you probably would need to search for package `php-cli` instead of `php`).
 4. Open folder with Chisai, then open terminal in it and run command `php -S 127.0.0.1:8666` (replace `127.0.0.1` to IP address of your desktop to run Chīsai over LAN for any mobile device that support WiFi, ask any nearby AI how to do it in OS that you use).
 5. Open new tab or new window in terminal and run as well `~/.llama-app/llama serve -m /path/to/model.gguf --port 8080` (replace path to llama according to how you installed it, example shows result of installation through command mentioned in 2nd step).
 6. Open your browser, then open `127.0.0.1:8666/setup.php` to start.
@@ -57,11 +59,11 @@ Alternatively you can just run LAN for any Android or non-android mobile devices
 1. [Llama-3.1-8B-Instruct](https://huggingface.co/unsloth/Llama-3.1-8B-Instruct-GGUF) (~6GB RAM) 🌟
 2. [gemma-3-1b-it](https://huggingface.co/ggml-org/gemma-3-1b-it-GGUF) (~4GB RAM)
 3. [Llama-3.2-3B-Instruct](https://huggingface.co/unsloth/Llama-3.2-3B-Instruct-GGUF) (~3GB RAM)
-4.  [Llama-3.2-1B-Instruct](https://huggingface.co/unsloth/Llama-3.2-1B-Instruct-GGUF) (~1.4GB RAM)
+4. [Llama-3.2-1B-Instruct](https://huggingface.co/unsloth/Llama-3.2-1B-Instruct-GGUF) (~1.4GB RAM)
 5. [gemma-3-270m-it](https://huggingface.co/unsloth/gemma-3-270m-it-GGUF) (~0.8GB RAM)
 6.  [LFM2.5-230M](https://huggingface.co/LiquidAI/LFM2.5-230M-GGUF) (~0.5GB RAM)
 
-The RAM figures assume Q4_K_M quantization (standard sweet spot for local use). Actual usage can vary depending on your specific quantization choice, context length, and system overhead.
+The RAM figures assume Q4_K_M quantization (standard sweet spot for local use). Actual usage can vary depending on your specific quantization choice, context length, and system overhead. 
 
 Keep in mind that majority of these AIs are trained more on English language only and pay attention to mentioned languages in the cards of the models. Even multilingual AI can speak in your language like a foreigner, so expect problems and don't be so harsh to your AI companion that you're making.
 
@@ -80,7 +82,9 @@ Search more models on [Hugging Face](https://huggingface.co/models).
 
 
 ## Credits
-- Claude Sonnet 5 (base of the code, UI).
-- GLM-5.3-Flash (majority of the code - themes, RAG/memory system, UI, PNGTuber avatar support and etc.).
-- Claude Sonnet 5.5 (themes, translation of README pages).
-- ChatGPT, DeepSeek (assistance, PWA icon originated from [this art](https://xn--pssy23gqgbz2d718b.com/en/works/deepseek202610230008.html)).
+
+- Claude Sonnet 5 (initial base of the code, UI).
+- GLM-5.3-Flash (majority of the code - themes, RAG/memory system, UI, PNGTuber avatar support, etc.).
+- Claude Sonnet 5.5, DeepSeek (themes).
+- Qwen-3.7-Plus, Gemma 4 31B (translation of README pages).
+- ChatGPT, DeepSeek, Qwen-3.7-Plus (all of them: assistance. ChatGPT: PWA icon originated from [this art](https://xn--pssy23gqgbz2d718b.com/en/works/deepseek202610230008.html)).
